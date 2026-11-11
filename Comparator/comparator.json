@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.Basic",
+    "solution_module": "Solution.Basic",
+    "theorem_names": [
+        "RamanujanPeterssonGeneral.ramanujan_petersson",
+        "RamanujanPeterssonNebentypus.ramanujan_petersson"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
