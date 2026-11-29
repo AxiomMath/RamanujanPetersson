@@ -11,6 +11,8 @@ This is a Lean formalization of Deligne's theorem that the Ramanujan–Petersson
 
 See [§Formal Challenge](#formal-challenge) for a formal certificate.
 
+A technical report describing the proof and its history is at [TechnicalReport.pdf](TechnicalReport.pdf).
+
 ## Dependencies
 
 This depends on [Mathlib](https://github.com/leanprover-community/mathlib4) and Axiom Math's repository [Stacks](https://github.com/AxiomMath/Stacks), and includes the library [TauCeti](https://github.com/TauCetiProject/TauCeti) (Apache 2.0, see [TauCeti/LICENSE](TauCeti/LICENSE)).
