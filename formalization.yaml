@@ -8,8 +8,8 @@ project:
     conjecture holds for holomorphic cusp forms of weight k ≥ 2. For N ≥ 1 and
     k ≥ 2, a cusp form of weight k on Γ₀(N) with a₁ = 1 that is an eigenform of
     every T_p, p ∤ N, satisfies |a_p| ≤ 2 p^((k-1)/2) for every prime p ∤ N; the
-    same bound holds on Γ₁(N) with any nebentypus χ mod N. TechnicalReport.pdf
-    describes the proof and its history.
+    same bound holds for such eigenforms on Γ₁(N) with any nebentypus χ mod N.
+    TechnicalReport.pdf describes the proof and its history.
   authors: ["Axiom Math"]
   license: "Apache-2.0"
 
@@ -39,6 +39,11 @@ related_formalizations:
   - id: "https://github.com/AxiomMath/Stacks"
     relationship: "builds-on"
     note: "Pinned in lakefile.lean; underlies the formalization of the Weil conjectures."
+  - id: "https://github.com/AxiomMath/Weil"
+    relationship: "builds-on"
+    note: >-
+      Cited with Stacks in TechnicalReport.pdf [2], at commit
+      27cdb2049be62ee2911429b47f54774078450e32.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "adapts"
     note: "Vendored as the TauCeti library under the Apache License 2.0; see TauCeti/LICENSE."
