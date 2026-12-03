@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Ramanujan–Petersson conjecture"
+  description: >-
+    A Lean formalization of Deligne's theorem that the Ramanujan–Petersson
+    conjecture holds for holomorphic cusp forms of weight k ≥ 2. For N ≥ 1 and
+    k ≥ 2, a cusp form of weight k on Γ₀(N) with a₁ = 1 that is an eigenform of
+    every T_p, p ∤ N, satisfies |a_p| ≤ 2 p^((k-1)/2) for every prime p ∤ N; the
+    same bound holds on Γ₁(N) with any nebentypus χ mod N. TechnicalReport.pdf
+    describes the proof and its history.
+  authors: ["Axiom Math"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "La conjecture de Weil I"
+    authors: ["Pierre Deligne"]
+    id: "https://doi.org/10.1007/BF02684373"
+    type: "article"
+    relationship: "formalizes"
+    location: "Publications Mathématiques de l'IHÉS 43 (1974), Théorème 8.2"
+    note: >-
+      Theorem 8.2 gives the bound for primitive holomorphic cusp forms of
+      weight k ≥ 2, arbitrary level and character, at primes p ∤ N
+      (TechnicalReport.pdf). The formal proof follows a different route from
+      Deligne's, described in the technical report.
+  - title: "A proof of the Ramanujan–Petersson conjecture, formalized in Lean (Technical Report)"
+    authors: ["Axiom Math"]
+    id: "https://github.com/AxiomMath/RamanujanPetersson/blob/main/TechnicalReport.pdf"
+    type: "report"
+    relationship: "other"
+    note: "Describes the formal proof's route and the history of the theorem."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "Pinned in lakefile.lean."
+  - id: "https://github.com/AxiomMath/Stacks"
+    relationship: "builds-on"
+    note: "Pinned in lakefile.lean; underlies the formalization of the Weil conjectures."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "adapts"
+    note: "Vendored as the TauCeti library under the Apache License 2.0; see TauCeti/LICENSE."
+
+status:
+  main_results:
+    - declaration: "RamanujanPeterssonGeneral.ramanujan_petersson"
+      file: "RamanujanPetersson/Gamma0/Statement.lean"
+      comparator_config: "Comparator/comparator.json"
+    - declaration: "RamanujanPeterssonNebentypus.ramanujan_petersson"
+      file: "RamanujanPetersson/Nebentypus/Statement.lean"
+      comparator_config: "Comparator/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AxiomProver"
+      tool_setup: >-
+        AxiomProver produced and formalized the proof, building on Axiom
+        Math's Stacks formalization (TechnicalReport.pdf).
+
+review:
+  status: "unchecked"
+  notes: >-
+    No review process is described in the repository. Challenge/Basic.lean
+    states the main results on Mathlib alone, checked against the solution
+    with `lake env comparator Comparator/comparator.json`.
