@@ -23,8 +23,8 @@ sources:
     note: >-
       Theorem 8.2 gives the bound for primitive holomorphic cusp forms of
       weight k ≥ 2, arbitrary level and character, at primes p ∤ N
-      (TechnicalReport.pdf). The formal proof follows a different route from
-      Deligne's, described in the technical report.
+      (TechnicalReport.pdf). The formal proof follows a slightly different route
+      from Deligne's, described in the technical report.
   - title: "A proof of the Ramanujan–Petersson conjecture, formalized in Lean (Technical Report)"
     authors: ["Axiom Math"]
     id: "https://github.com/AxiomMath/RamanujanPetersson/blob/main/TechnicalReport.pdf"
@@ -64,5 +64,5 @@ review:
   status: "unchecked"
   notes: >-
     No review process is described in the repository. Challenge/Basic.lean
-    states the main results on Mathlib alone, checked against the solution
-    with `lake env comparator Comparator/comparator.json`.
+    states the main results on Mathlib alone, and can be checked against the
+    solution with `lake env comparator Comparator/comparator.json`.
