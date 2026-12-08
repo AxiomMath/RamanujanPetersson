@@ -38,7 +38,8 @@ noncomputable def rho (w : ℕ) (a b c d : ℂ) : ℂ[X] →ₗ[ℂ] ℂ[X] wher
     (C a * X + C b) ^ i * (C c * X + C d) ^ (w - i)
   map_add' P Q := by simp [add_mul, Finset.sum_add_distrib]
   map_smul' c P := by
-    simp only [coeff_smul, smul_eq_mul, C_mul, RingHom.id_apply, Finset.smul_sum, smul_eq_C_mul]
+    simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, C_mul,
+      RingHom.id_apply, Finset.smul_sum, smul_eq_C_mul]
     refine Finset.sum_congr rfl fun i _ => by rw [coeff_C_mul, C_mul]; ring
 
 /-- `polyActW w M` is `rho w` of the entries of `M`. -/

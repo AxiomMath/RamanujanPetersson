@@ -53,7 +53,7 @@ theorem ht_Psi_sub_eq_natCard (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0)
   rw [ht_Psi_sub a b hq hq3, natCard_point_short a b hq]
   have hN := natDegree_nPoly a b hq3 hq
   have hD : ((X ^ Fintype.card F - X : F[X]) ^ 2).natDegree = 2 * Fintype.card F := by
-    rw [natDegree_pow, FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+    rw [natDegree_pow, Polynomial.natDegree_X_pow_sub_X (Fintype.one_lt_card (α := F))]
   have hne : ¬(nPoly a b = 0 ∧ (X ^ Fintype.card F - X : F[X]) ^ 2 = 0) := by
     rintro ⟨h, -⟩
     rw [h] at hN; simp at hN

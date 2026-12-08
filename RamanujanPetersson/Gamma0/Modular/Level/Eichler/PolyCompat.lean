@@ -34,7 +34,7 @@ theorem eval_polyActW_an3 (w : ℕ) (M : Mat2) {P : ℂ[X]} (hP : P ∈ degreeLT
     · have := (mem_degreeLT.mp hP); exact (natDegree_lt_iff_degree_lt h0).mpr this
   have e : (polyActW w M P) = ∑ i ∈ Finset.range (w + 1), C (P.coeff i) *
     (C (M 0 0 : ℂ) * X + C (M 0 1 : ℂ)) ^ i * (C (M 1 0 : ℂ) * X + C (M 1 1 : ℂ)) ^ (w - i) := rfl
-  rw [e, eval_finset_sum, Polynomial.eval_eq_sum_range' hdeg, Finset.mul_sum]
+  rw [e, eval_finsetSum, Polynomial.eval_eq_sum_range' hdeg, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' : i ≤ w := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
   have hjj : jj M z = (M 1 0 : ℂ) * z + M 1 1 := rfl
@@ -53,7 +53,7 @@ theorem actF_poly_an3 (N : ℕ) [NeZero N] (w : ℕ) {M : Mat2} (hM : 0 < M.det)
   have hj : jj M z ≠ 0 := jj_ne_zero hM hz
   unfold actF
   show _ = (∑ x ∈ Finset.univ.filter fun x : PVec N => rowAct N x M = y, polyActW w M (Q x)).eval z
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [eval_polyActW_an3 w M (hQ x) hj]
 

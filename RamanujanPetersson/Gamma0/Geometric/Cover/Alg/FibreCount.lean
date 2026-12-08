@@ -156,7 +156,7 @@ theorem addOrderOf_eq_iff (P : (tnf a b).toAffine.Point) (hMP : (N / N₀) • P
     have hpos : 0 < N / ℓ := Nat.div_pos (Nat.le_of_dvd hN0 hℓN) hp.pos
     exact absurd (Nat.le_of_dvd hpos hdvd) (not_le.mpr (Nat.div_lt_self hN0 hp.one_lt))
   · intro hall
-    refine addOrderOf_eq_of_nsmul_and_div_prime_nsmul hN0 hNP fun ℓ hℓ hℓN hz => ?_
+    refine addOrderOf_eq_of_nsmul_and_div_prime_nsmul hNP fun ℓ hℓ hℓN hz => ?_
     by_cases hℓ0 : ℓ = N₀
     · subst hℓ0
       rw [hMP] at hz

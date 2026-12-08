@@ -82,7 +82,7 @@ theorem exists_mul_eq_of_map_algebraMap_mul_eq {K L : Type*} [Field K] [Field L]
   let ψ : L[X] → K[X] := fun p =>
     ∑ i ∈ Finset.range (p.natDegree + 1), Polynomial.monomial i (φ (p.coeff i))
   have hψ : ∀ p n, (ψ p).coeff n = φ (p.coeff n) := fun p n => by
-    simp only [ψ, finsetSum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq', Finset.mem_range]
+    simp only [ψ, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
     split_ifs with hn
     · rfl
     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), map_zero]

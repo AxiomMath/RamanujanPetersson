@@ -56,8 +56,9 @@ theorem integrableOn_Dr_shift (t : ℝ) (ht : 0 < t) (k : ℕ) :
   set T := max t 1 with hT
   have hT1 : (1 : ℝ) ≤ T := le_max_right _ _
   have hA : IntegrableOn (fun s : ℝ => Dr s * (s - t) ^ k) (Ioc t T) := by
+    have hsub : Icc t T ⊆ Ioi (0 : ℝ) := fun _ hs => ht.trans_le (mem_Icc.mp hs).1
     have hc : ContinuousOn (fun s : ℝ => Dr s * (s - t) ^ k) (Icc t T) :=
-      (continuousOn_Dr.mono (fun s hs => lt_of_lt_of_le ht hs.1)).mul
+      (continuousOn_Dr.mono hsub).mul
         ((continuousOn_id.sub continuousOn_const).pow k)
     exact (hc.integrableOn_Icc).mono_set Ioc_subset_Icc_self
   have hB : IntegrableOn (fun s : ℝ => Dr s * (s - t) ^ k) (Ioi T) := by

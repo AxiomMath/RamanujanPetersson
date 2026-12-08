@@ -94,8 +94,8 @@ lemma exists_eq_of_pow_eq (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (κ : Z
     (hx : x ^ p = x) : ∃ c : ZMod p, κ c = x := by
   classical
   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
-  have hq : (X ^ p - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp1
-  have hdeg : (X ^ p - X : K[X]).natDegree = p := FiniteField.X_pow_card_sub_X_natDegree_eq K hp1
+  have hq : (X ^ p - X : K[X]) ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hp1
+  have hdeg : (X ^ p - X : K[X]).natDegree = p := Polynomial.natDegree_X_pow_sub_X hp1
   set S : Finset K := (X ^ p - X : K[X]).roots.toFinset with hS
   have hSc : S.card ≤ p := by
     calc S.card ≤ Multiset.card (X ^ p - X : K[X]).roots := Multiset.toFinset_card_le _

@@ -83,7 +83,7 @@ theorem dvd_relNorm_iff_exists_liesOver_dvd {p : Ideal A} [p.IsPrime] (hp : p �
   have hp_prime : Prime p := prime_of_isPrime hp inferInstance
   constructor
   · intro hpdvd
-    rw [← prod_normalizedFactors_eq_self hI, map_multiset_prod] at hpdvd
+    rw [← Ideal.prod_normalizedFactors_eq_self hI, map_multiset_prod] at hpdvd
     obtain ⟨N, hNmem, hpN⟩ := hp_prime.exists_mem_multiset_dvd hpdvd
     obtain ⟨P, hPmem, rfl⟩ := Multiset.mem_map.mp hNmem
     have hPdata := (Ideal.mem_normalizedFactors_iff (A := B) hI).mp hPmem

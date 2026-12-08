@@ -87,7 +87,7 @@ theorem rhoB_actN_iota_bdtr (N : ℕ) [NeZero N] (w : ℕ) (M : Mat2) (h : M 1 0
     rhoB_bdtr N (actN N w M (iotaB_bdtr N c)) = (((M 1 1 : ℤ) : ℂ) ^ w) • pushB_bdtr N M c := by
   classical
   ext y
-  rw [rhoB_apply_bdtr, actN_apply, finset_sum_coeff]
+  rw [rhoB_apply_bdtr, actN_apply, finsetSum_coeff]
   simp only [coeff_polyActW_iota_bdtr N w M h hc, pushB_bdtr, LinearMap.coe_mk, AddHom.coe_mk,
     Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
 

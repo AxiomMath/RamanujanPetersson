@@ -41,7 +41,7 @@ theorem tau_bound : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, ‖tau m‖ ≤ C * (m :
     (CuspForm.discriminant)
   rw [Subgroup.strictWidthInfty_SL2Z] at h
   obtain ⟨C, hCpos, hC⟩ := h.exists_pos
-  rw [IsBigOWith, eventually_atTop] at hC
+  rw [isBigOWith_iff, eventually_atTop] at hC
   obtain ⟨N, hN⟩ := hC
   refine ⟨max C (∑ n ∈ Finset.range N, ‖tau n‖) + 1, by positivity, fun m => ?_⟩
   rcases Nat.eq_zero_or_pos m with rfl | hm

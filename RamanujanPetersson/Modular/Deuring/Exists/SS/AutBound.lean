@@ -38,14 +38,15 @@ theorem no_sq_pow_eq (p : ℕ) [hp : Fact p.Prime] (hp5 : 5 ≤ p) (n : ℕ) (hn
   have hb' : b.natAbs ≠ 0 := Int.natAbs_ne_zero.2 hb
   have hc' : c.natAbs ≠ 0 := Int.natAbs_ne_zero.2 hc
   have hk0 : k ≠ 0 := by rcases hk with rfl | rfl <;> norm_num
-  have hkp : padicValNat p k = 0 := by
-    apply padicValNat.eq_zero_of_not_dvd
+  have hkp : multiplicity p k = 0 := by
+    apply multiplicity_eq_zero_of_not_dvd
     rcases hk with rfl | rfl
     · simpa using hp.out.one_lt.ne'
     · intro hd; have := Nat.le_of_dvd (by norm_num) hd; omega
-  have := congrArg (padicValNat p) h'
-  rw [padicValNat.mul (by positivity) (by positivity), padicValNat.mul hk0 (by positivity),
-    padicValNat.pow b.natAbs 2, padicValNat.pow c.natAbs 2, padicValNat.prime_pow, hkp] at this
+  have := congrArg (multiplicity p) h'
+  rw [Nat.multiplicity_mul (pow_ne_zero _ hb') (pow_ne_zero _ hp.out.ne_zero),
+    Nat.multiplicity_mul hk0 (pow_ne_zero _ hc'), Nat.multiplicity_pow b.natAbs 2,
+    Nat.multiplicity_pow c.natAbs 2, Nat.multiplicity_prime_pow, hkp] at this
   obtain ⟨j, hj⟩ := hn
   omega
 

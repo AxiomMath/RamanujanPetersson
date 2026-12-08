@@ -68,7 +68,8 @@ theorem trace_W10_eq_sigma_add_tau (n : ℕ) (hn : 1 ≤ n) (ξ : HeckeAlg) (hS 
     have k9 := congrArg (fun P => P.coeff 9) hg'
     have k8 := congrArg (fun P => P.coeff 8) hg'
     have k10 := congrArg (fun P => P.coeff 10) hg'
-    simp only [coeff_add, coeff_smul, coeff_zero, smul_eq_mul, coeff_sub, coeff_X_pow, coeff_one,
+    simp only [coeff_add, AddMonoidAlgebra.coeff_smul_apply, coeff_zero, smul_eq_mul,
+      coeff_sub, coeff_X_pow, coeff_one,
       conjPoly, coeff_map] at k9 k8 k10
     norm_num at k9 k8 k10 e1 e2
     rw [e1] at k9

@@ -37,7 +37,7 @@ namespace Weil
 private lemma coeff_zero_eq_one_of_map_eq_reverse {K : Type*} [Field K] [CharZero K] {χ : K[X]}
     (hχ : χ.Monic) {p : ℤ[X]} (hp : p.map (Int.castRingHom K) = χ.reverse) : p.coeff 0 = 1 := by
   apply Int.cast_injective (α := K)
-  have := congrArg (fun f => Polynomial.coeff f 0) hp
+  have := congrArg (fun f : K[X] => f.coeff 0) hp
   simpa [Polynomial.coeff_map, coeff_zero_reverse, hχ.leadingCoeff] using this
 
 private lemma norm_inv_eq_of_isRoot {K : Type*} [Field K] [CharZero K] {χ : K[X]} (hχ : χ.Monic)

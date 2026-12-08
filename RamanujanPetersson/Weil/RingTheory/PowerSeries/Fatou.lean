@@ -210,11 +210,11 @@ theorem Polynomial.exists_map_eq_of_dvd_of_coeff_zero_eq_one {A : ℤ[X]} (hA : 
     exact hd
   obtain ⟨s, hs⟩ := hpA
   have hu : IsUnit (p.coeff 0) := by
-    have := congrArg (Polynomial.coeff · 0) hs
+    have := congrArg (fun p : ℤ[X] => p.coeff 0) hs
     simp only [mul_coeff_zero, hA] at this
     exact IsUnit.of_mul_eq_one _ this.symm
   have hc' : (p.coeff 0 : ℚ) = c := by
-    have := congrArg (Polynomial.coeff · 0) hpr
+    have := congrArg (fun p : ℚ[X] => p.coeff 0) hpr
     simpa [hr] using this
   refine ⟨C (p.coeff 0) * p, ?_⟩
   rw [Polynomial.map_mul, map_C, eq_intCast, hpr, ← hc', ← mul_assoc, ← C_mul, ← Int.cast_mul,

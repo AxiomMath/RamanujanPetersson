@@ -28,13 +28,9 @@ theorem even_of_sq_eq_pow (p : ℕ) [hp : Fact p.Prime] (n : ℕ) (t : ℤ) (ht 
   have hN : t.natAbs ^ 2 = p ^ n := by
     have := congrArg Int.natAbs ht
     rwa [Int.natAbs_pow, Int.natAbs_pow, Int.natAbs_natCast] at this
-  have ht0 : t.natAbs ≠ 0 := by
-    intro h0
-    rw [h0, zero_pow two_ne_zero] at hN
-    exact pow_ne_zero n hp.out.ne_zero hN.symm
-  have h := congrArg (padicValNat p) hN
-  rw [padicValNat.pow, padicValNat.prime_pow] at h
-  exact ⟨padicValNat p t.natAbs, by omega⟩
+  have h := congrArg (multiplicity p) hN
+  rw [Nat.multiplicity_pow t.natAbs 2, Nat.multiplicity_prime_pow] at h
+  exact ⟨multiplicity p t.natAbs, by omega⟩
 
 /-- For a prime `p ≥ 5` and `n ≥ 1`,
 `(pⁿ - 1)/2 · hurwitzP p (4pⁿ) ≤ traceCount (GaloisField p n) 0`. -/

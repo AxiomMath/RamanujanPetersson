@@ -82,7 +82,7 @@ theorem exists_lift_row (N : ℕ) [NeZero N] (x : PVec N) (hx : addOrderOf x = N
     by_cases hpd₀ : p ∣ d₀
     · have h1 : p ∣ t * N := (Nat.dvd_add_right hpd₀).mp hpd
       rcases hp.dvd_mul.mp h1 with h2 | h2
-      · obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finset_prod_iff hp.prime _).mp h2
+      · obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finsetProd_iff hp.prime _).mp h2
         have : p = q := (Nat.prime_dvd_prime_iff_eq hp (Nat.prime_of_mem_primeFactors
           (Finset.mem_filter.mp hq).1)).mp hpq
         exact (Finset.mem_filter.mp hq).2 (this ▸ hpd₀)

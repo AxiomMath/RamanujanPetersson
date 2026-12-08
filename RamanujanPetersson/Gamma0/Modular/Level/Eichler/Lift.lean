@@ -74,7 +74,7 @@ theorem exists_coprime_lift_an3 (N : ℕ) [NeZero N] (x : PVec N) (hx : addOrder
     by_cases hqb : q ∣ b'
     · have hqtN : q ∣ t * N := (Nat.dvd_add_right hqb).mp hqd
       rcases (Nat.Prime.dvd_mul hq).mp hqtN with h | h
-      · obtain ⟨s, hs, hqs⟩ := (Prime.dvd_finset_prod_iff hq.prime _).mp h
+      · obtain ⟨s, hs, hqs⟩ := (Prime.dvd_finsetProd_iff hq.prime _).mp h
         have hsp : s.Prime := (Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hs).1)
         have := (Nat.prime_dvd_prime_iff_eq hq hsp).mp hqs
         subst this

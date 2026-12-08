@@ -11,14 +11,6 @@ module
 
 public import Mathlib.Algebra.QuadraticAlgebra.NormDeterminant
 public import Mathlib.RingTheory.Norm.Defs
+public import Mathlib.RingTheory.QuadraticAlgebra
 
-/-! The algebra norm of a quadratic algebra `QuadraticAlgebra R a b` over `R` is its
-`QuadraticAlgebra.norm`. Not in Mathlib at the pinned commit; used by the TauCeti files that import
-this module. -/
-
-@[expose] public section
-
-theorem Algebra.norm_quadraticAlgebra_apply {R : Type*} [CommRing R] {a b : R}
-    (z : QuadraticAlgebra R a b) : Algebra.norm R z = z.norm := by
-  rw [Algebra.norm_apply, ← QuadraticAlgebra.det_toLinearMap_eq_norm]
-  rfl
+/-! Re-export the algebra norm formula for quadratic algebras from Mathlib. -/

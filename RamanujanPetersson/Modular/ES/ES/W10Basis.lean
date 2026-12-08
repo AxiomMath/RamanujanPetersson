@@ -391,7 +391,7 @@ theorem W10_eq_span : W10 = Submodule.span ℂ (Set.range ![(X ^ 10 - 1 : ℂ[X]
     rw [Submodule.mem_span_range_iff_exists_fun]
     refine ⟨![P.coeff 10, P.coeff 9, P.coeff 8], ?_⟩
     ext k
-    simp only [Fin.sum_univ_three, Polynomial.coeff_add, Polynomial.coeff_smul]
+    simp only [Fin.sum_univ_three, Polynomial.coeff_add, AddMonoidAlgebra.coeff_smul_apply]
     by_cases hk : 11 ≤ k
     · rw [coeff_eq_zero_of_V10 hV hk]
       simp [coeff_q9, coeff_q8, Polynomial.coeff_X_pow, Polynomial.coeff_one, show k ≠ 0 by omega,

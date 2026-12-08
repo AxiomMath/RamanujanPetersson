@@ -76,8 +76,8 @@ theorem C_coeff_zero_mul_prod_X_sub_C_div_comp {L : Type*} [Field L] (c : L) {s 
       = C (c ^ Multiset.card s) * (s.map fun μ => X - C μ).prod.reverse := by
   induction s using Multiset.induction_on with
   | empty =>
-    simp only [Multiset.map_zero, Multiset.prod_zero, Multiset.card_zero, pow_zero, coeff_one_zero,
-      one_comp, mul_one]
+    simp only [Multiset.map_zero, Multiset.prod_zero, Multiset.card_zero, pow_zero,
+      AddMonoidAlgebra.coeff_one_zero, one_comp, mul_one]
     rw [← C_1, reverse_C]; simp
   | cons a s ih =>
     have ha : a ≠ 0 := fun h => hs (h ▸ Multiset.mem_cons_self a s)

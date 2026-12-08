@@ -212,7 +212,8 @@ theorem fixed_zero_trw (N w : ℕ) (hN : N ≠ 0) (hw : 0 < w) (P : ℂ[X])
   have := congrArg (fun q => q.coeff w) h2
   have e : (C (N : ℂ) * X + 1) ^ w = ((1 + X) ^ w).comp (C (N : ℂ) * X) := by
     simp [add_comm]
-  simp only [coeff_smul, e, comp_C_mul_X_coeff, coeff_one_add_X_pow, coeff_one] at this
+  simp only [AddMonoidAlgebra.coeff_smul_apply, e, comp_C_mul_X_coeff,
+    coeff_one_add_X_pow, coeff_one] at this
   have hw' : w ≠ 0 := by omega
   simp [hw'] at this
   rw [hc]

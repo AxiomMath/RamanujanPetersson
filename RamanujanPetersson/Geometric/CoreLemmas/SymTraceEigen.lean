@@ -48,7 +48,7 @@ theorem trace_eq_sum_of_charpoly {K : Type*} [Field K] (M : Matrix (Fin 11) (Fin
   have h1 : M.trace = -M.charpoly.coeff 10 := by
     simpa using Matrix.trace_eq_neg_charpoly_coeff M
   have hnat : (∏ i ∈ Finset.range 11, (Polynomial.X - C (c i))).natDegree = 11 := by
-    rw [Polynomial.natDegree_finset_prod_X_sub_C_eq_card]; simp
+    rw [Polynomial.natDegree_finsetProd_X_sub_C_eq_card]; simp
   have h2 := Polynomial.prod_X_sub_C_nextCoeff (s := Finset.range 11) c
   rw [Polynomial.nextCoeff_of_natDegree_pos (by omega), hnat] at h2
   rw [h1, map_neg, ← Polynomial.coeff_map, h]

@@ -158,7 +158,7 @@ theorem dualCharpoly_prod_X_sub_C
   | empty =>
     simp only [Multiset.map_zero, Multiset.prod_zero]
     unfold dualCharpoly
-    simp only [coeff_one_zero, inv_one, C_1, one_mul]
+    simp only [AddMonoidAlgebra.coeff_one_zero, inv_one, C_1, one_mul]
     apply Polynomial.ext
     intro n
     rw [coeff_reverse]

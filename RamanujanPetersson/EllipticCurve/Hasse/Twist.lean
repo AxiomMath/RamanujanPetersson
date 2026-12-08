@@ -48,7 +48,7 @@ theorem dT_ne_zero (a b : F) : dT a b ≠ 0 := by
   rw [h]
   refine (map_ne_zero_iff _ (IsFractionRing.injective F[X] (RatFunc F))).mpr ?_
   intro h0
-  have := congrArg (fun p => Polynomial.coeff p 3) h0
+  have := congrArg (fun p : F[X] => p.coeff 3) h0
   simp [Polynomial.coeff_X_pow] at this
 
 /-- The twist `y² = x³ + a d² x + b d³` over `F(T)`. -/

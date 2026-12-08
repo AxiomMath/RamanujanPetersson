@@ -75,7 +75,7 @@ theorem exists_coprime_mul_add_trw (a b d : ℕ) (hd : d ≠ 0)
       hq.one_lt.ne' (Nat.eq_one_of_dvd_one (h ▸ Nat.dvd_gcd hqa' (Nat.dvd_gcd hqb hqd)))
     rcases (Nat.Prime.dvd_mul hq).1 hqa with h1 | h1
     · exact hq1 h1
-    · obtain ⟨r, hr, hqr⟩ := (Prime.dvd_finset_prod_iff hq.prime _).1 h1
+    · obtain ⟨r, hr, hqr⟩ := (Prime.dvd_finsetProd_iff hq.prime _).1 h1
       have := (Nat.prime_dvd_prime_iff_eq hq (Nat.prime_of_mem_primeFactors (Finset.mem_filter.1 hr).1)).1 hqr
       subst this
       exact (Finset.mem_filter.1 hr).2 hqb

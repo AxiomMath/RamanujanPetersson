@@ -161,14 +161,8 @@ theorem rootMultiplicity_X_pow_card_sub_X (c : F) :
 
 omit [DecidableEq F] in
 /-- `X^q - X ≠ 0`, where `q = #F`. -/
-theorem X_pow_card_sub_X_ne_zero : (X ^ Fintype.card F - X : F[X]) ≠ 0 := by
-  intro h
-  have := FiniteField.X_pow_card_sub_X_natDegree_eq F (p := Fintype.card F)
-    Fintype.one_lt_card
-  rw [h] at this
-  simp at this
-  have := Fintype.one_lt_card (α := F)
-  omega
+theorem X_pow_card_sub_X_ne_zero : (X ^ Fintype.card F - X : F[X]) ≠ 0 :=
+  Polynomial.X_pow_sub_X_ne_zero Fintype.one_lt_card
 
 omit [DecidableEq F] in
 /-- Every `c ∈ F` is a root of multiplicity `2` of `(X^q - X)²`, where `q = #F`. -/
@@ -182,7 +176,7 @@ omit [DecidableEq F] in
 theorem splits_sq : ((X ^ Fintype.card F - X : F[X]) ^ 2).Splits := by
   refine Splits.pow ?_ 2
   rw [splits_iff_card_roots, FiniteField.roots_X_pow_card_sub_X,
-    FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+    Polynomial.natDegree_X_pow_sub_X (Fintype.one_lt_card (α := F))]
   simp
 
 omit [Fintype F] [DecidableEq F] in

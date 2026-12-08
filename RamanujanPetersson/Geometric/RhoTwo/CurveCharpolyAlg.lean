@@ -143,7 +143,6 @@ theorem det_eq_of_isCharpolyDual {K V : Type*} [Field K] [CharZero K] [AddCommGr
       rw [hχ, Polynomial.coeff_map]
     rw [this, hχab, Polynomial.coeff_zero_eq_eval_zero]
     simp
-    ring
   have hne : a * b ≠ 0 := by
     rw [← hdetab]; exact fun h => hdet (hinj (by simpa using h))
   have ha : a ≠ 0 := left_ne_zero_of_mul hne

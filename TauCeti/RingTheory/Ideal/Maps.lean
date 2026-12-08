@@ -81,7 +81,7 @@ theorem map_eq_span_singleton_and_annihilator {A L L' : Type*} [CommSemiring A]
   rw [hmap, h𝔟, ← hspan]
   ext x
   simp only [Ideal.mem_comap, Submodule.mem_annihilator, smul_eq_mul,
-    AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv]
+    AlgEquiv.coe_toRingEquiv]
   constructor
   · intro hx y hy
     exact e.injective (by simpa only [map_mul, map_zero] using hx (e y) hy)

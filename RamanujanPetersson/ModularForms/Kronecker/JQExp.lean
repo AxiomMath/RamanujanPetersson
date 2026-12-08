@@ -245,7 +245,8 @@ theorem coe_E₄_pow_three : ((E₄ : ℍ → ℂ) ^ 3) = wF * uF := by
 
 /-- `B₄ = -1/30`. -/
 theorem bernoulli_four_eq : _root_.bernoulli 4 = -1 / 30 := by
-  rw [_root_.bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
+  rw [_root_.bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four,
+    div_eq_mul_inv, neg_one_mul]
 
 /-- The `q`-expansion coefficients of `E₄` are integers. -/
 theorem exists_intCast_coeff_qExpansion_E₄ (n : ℕ) :

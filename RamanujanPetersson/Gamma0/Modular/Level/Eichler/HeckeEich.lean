@@ -41,7 +41,7 @@ theorem eich_sum_an2 {ι : Type*} (w : ℕ) (s : Finset ι) (c : ι → ℂ) (g 
     rw [Finset.sum_mul, Finset.sum_mul]
     exact Finset.sum_congr rfl fun i _ => by ring
   simp only [this]
-  rw [integral_finset_sum _ (fun i hi => (hg i hi).const_mul (c i))]
+  rw [integral_finsetSum _ (fun i hi => (hg i hi).const_mul (c i))]
   exact Finset.sum_congr rfl fun i _ => integral_const_mul _ _
 
 /-- For `0 < z.im`, `eich w g z = eich w h z` whenever `g σ = h σ` for all `σ` with `0 < σ.im`. -/

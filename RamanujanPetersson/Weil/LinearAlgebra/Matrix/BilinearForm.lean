@@ -45,8 +45,9 @@ noncomputable def genericAlternating (n : ℕ) :
 /-- The generic alternating matrix is skew-symmetric: its transpose is its negative. -/
 lemma genericAlternating_transpose (n : ℕ) :
     (genericAlternating n)ᵀ = -genericAlternating n := by
-  ext i j
-  simp only [transpose_apply, neg_apply, genericAlternating]
+  apply Matrix.ext
+  intro i j
+  simp only [Matrix.transpose_apply, Matrix.neg_apply, genericAlternating]
   rcases lt_trichotomy i j with h | rfl | h
   · simp [h, not_lt.mpr h.le]
   · simp
@@ -77,9 +78,10 @@ theorem det_eq_zero_of_alternating_of_odd {R : Type*} [CommRing R] {n : ℕ}
     · simp [h, f]
     · simp [hdiag]
     · simp only [not_lt.mpr h.le, ite_false, h, ite_true, map_neg, f, MvPolynomial.eval₂Hom_X']
-      have := congrFun (congrFun hskew i) j
-      simp only [transpose_apply, neg_apply] at this
-      rw [this, neg_neg]
+      have hentry : A j i = -(A i j) := by
+        simpa only [Matrix.transpose_apply, Matrix.neg_apply] using
+          congrFun (congrFun hskew i) j
+      rw [hentry, neg_neg]
   have hdet := RingHom.map_det f (genericAlternating n)
   rw [RingHom.mapMatrix_apply, hmap, det_genericAlternating_of_odd hn, map_zero] at hdet
   exact hdet.symm

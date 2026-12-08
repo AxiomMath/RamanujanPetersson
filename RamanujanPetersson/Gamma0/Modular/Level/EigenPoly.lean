@@ -40,7 +40,7 @@ theorem sum_form_w (w : ℕ) (P : ℂ[X]) (hP : P ∈ degreeLT ℂ (w + 1)) :
 theorem polyActW_eval (w : ℕ) (M : Mat2) (P : ℂ[X]) (hP : P ∈ degreeLT ℂ (w + 1)) (z : ℂ)
     (hz : jj M z ≠ 0) : (polyActW w M P).eval z = jj M z ^ w * P.eval (mob M z) := by
   conv_rhs => rw [sum_form_w w P hP]
-  simp only [polyActW, LinearMap.coe_mk, AddHom.coe_mk, eval_finset_sum, eval_mul, eval_C,
+  simp only [polyActW, LinearMap.coe_mk, AddHom.coe_mk, eval_finsetSum, eval_mul, eval_C,
     eval_pow, eval_X, eval_add, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' : i ≤ w := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
@@ -57,7 +57,7 @@ theorem actN_eval (L : ℕ) [NeZero L] (w : ℕ) (M : Mat2) (Φ : FunN L)
     (hΦ : ∀ x, Φ x ∈ degreeLT ℂ (w + 1)) (y : PVec L) (z : ℂ) (hz : jj M z ≠ 0) :
     (actN L w M Φ y).eval z = actF L w M (fun x t => (Φ x).eval t) y z := by
   show (∑ x with rowAct L x M = y, polyActW w M (Φ x)).eval z = _
-  rw [eval_finset_sum, actF_def]
+  rw [eval_finsetSum, actF_def]
   exact Finset.sum_congr rfl fun x _ => polyActW_eval w M _ (hΦ x) z hz
 
 /-- For a family `Φ` with values of degree `≤ w`, and `cz + d ≠ 0` for every matrix in the support
@@ -69,7 +69,7 @@ theorem algActN_eval (L : ℕ) [NeZero L] (w : ℕ) (ξ : HeckeAlg) (Φ : FunN L
     (algActN L w ξ Φ y).eval z = algActF L w ξ (fun x t => (Φ x).eval t) y z := by
   rw [algActF_def, linA]
   unfold algActN
-  rw [LinearMap.sum_apply, Finset.sum_apply, eval_finset_sum]
+  rw [LinearMap.sum_apply, Finset.sum_apply, eval_finsetSum]
   refine Finset.sum_congr rfl fun M hM => ?_
   rw [LinearMap.smul_apply, Pi.smul_apply, Polynomial.eval_smul,
     actN_eval L w M Φ hΦ y z (hz M hM), smul_eq_mul]

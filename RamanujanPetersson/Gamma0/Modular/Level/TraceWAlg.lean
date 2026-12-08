@@ -148,7 +148,7 @@ noncomputable def lamN_trw (N : ℕ) [NeZero N] : FunN N →ₗ[ℂ] ℂ where
 /-- In weight `0`, `λ(actN N 0 M Φ) = λ(Φ)`. -/
 theorem lamN_actN_trw (N : ℕ) [NeZero N] (M : Mat2) (Φ : FunN N) :
     lamN_trw N (actN N 0 M Φ) = lamN_trw N Φ := by
-  simp only [lamN_trw, LinearMap.coe_mk, AddHom.coe_mk, actN, finset_sum_coeff, polyActW_zero_coeff_trw,
+  simp only [lamN_trw, LinearMap.coe_mk, AddHom.coe_mk, actN, finsetSum_coeff, polyActW_zero_coeff_trw,
     coeff_C_zero]
   exact Finset.sum_fiberwise (Finset.univ) (fun x => rowAct N x M) (fun x => (Φ x).coeff 0)
 

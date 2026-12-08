@@ -9,22 +9,8 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 
-/-! `X ^ q - X ≠ 0` for `1 < q` over a nontrivial ring, used by the TauCeti files that import this
-module. Not in Mathlib at the pinned commit. -/
-
-@[expose] public section
-
-namespace Polynomial
-
-theorem X_pow_sub_X_ne_zero {R : Type*} [Ring R] [Nontrivial R] {q : ℕ} (hq : 1 < q) :
-    (X ^ q - X : R[X]) ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun p : R[X] => p.coeff q) h
-  have h2 : (1 : R) = 0 := by
-    simpa [coeff_sub, coeff_X_pow, coeff_X, Ne.symm (show q ≠ 1 by omega)] using h1
-  exact one_ne_zero h2
-
-end Polynomial
+/-! Re-export the nonvanishing lemma for `X ^ q - X` from Mathlib. -/

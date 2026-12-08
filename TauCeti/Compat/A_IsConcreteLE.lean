@@ -3,6 +3,6 @@
    Mathlib contributors). -/
 module
 
-public import Mathlib.Data.SetLike.Basic
+public import Mathlib.Basic.SetLike.Basic
 
 public section

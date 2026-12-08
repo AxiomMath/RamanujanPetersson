@@ -331,7 +331,7 @@ theorem rhoB_g_iota_Parity (N : ℕ) [NeZero N] (w s m : ℕ)
   rw [algActN_hk]
   classical
   ext y
-  rw [rhoB_apply_bdtr, actN_apply, finset_sum_coeff]
+  rw [rhoB_apply_bdtr, actN_apply, finsetSum_coeff]
   simp only [iotaB_apply_bdtr]
   have hsupp : ∀ x : PVec N,
       (polyActW w (MabB_bdtr s a b (m / a))

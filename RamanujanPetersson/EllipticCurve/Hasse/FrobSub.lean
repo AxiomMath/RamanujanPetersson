@@ -50,7 +50,7 @@ theorem ht_Psi_sub (hq : Odd (Fintype.card F)) (hq3 : 3 ≤ Fintype.card F) :
     intro h
     have h' : algebraMap F[X] (RatFunc F) (X ^ Fintype.card F) = algebraMap F[X] (RatFunc F) X := by
       simpa using h
-    have := congrArg (fun p => Polynomial.coeff p (Fintype.card F))
+    have := congrArg (fun p : F[X] => p.coeff (Fintype.card F))
       (IsFractionRing.injective F[X] (RatFunc F) h')
     simp [Polynomial.coeff_X] at this
     omega

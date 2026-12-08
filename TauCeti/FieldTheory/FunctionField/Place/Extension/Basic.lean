@@ -264,7 +264,7 @@ instance isSeparable_fractionRing_integralClosure :
   apply IsLocalization.ringHom_ext (P.integers)⁰
   ext a
   simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
-    AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
+    AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
   rw [IsScalarTower.algebraMap_apply (P.integers) (integralClosure (P.integers) F') F',
     AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
 
@@ -564,8 +564,8 @@ instance isAlgebraic_residueField_restrict :
   obtain ⟨q, hq⟩ := hlift
   rw [coe_mapRingHom] at hq
   refine ⟨q.map (algebraMap _ (P'.restrict k F).ResidueField), fun h ↦ ?_, ?_⟩
-  · have hc := congrArg (coeff · i₀) h
-    have hc' := congrArg (coeff · i₀) hq
+  · have hc := congrArg (fun r : (P'.restrict k F).ResidueField[X] ↦ r.coeff i₀) h
+    have hc' := congrArg (fun r : F[X] ↦ r.coeff i₀) hq
     simp only [coeff_map, coeff_zero, IsLocalRing.ResidueField.algebraMap_eq,
       IsLocalRing.residue_eq_zero_iff] at hc
     simp only [coeff_map, coeff_C_mul, inv_mul_cancel₀ hi₀] at hc'
@@ -733,7 +733,7 @@ theorem isSeparable_residueField_iff_of_degree_eq_one (P' : Place k' F') (h' : P
     ((P'.restrict k F).residueFieldEquivOfDegreeEqOne h).toRingEquiv
     (P'.residueFieldEquivOfDegreeEqOne h').toRingEquiv (RingHom.ext fun c ↦ ?_)).symm
   simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
-    AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv, residueFieldEquivOfDegreeEqOne_apply,
+    AlgEquiv.coe_toRingEquiv, residueFieldEquivOfDegreeEqOne_apply,
     algebraMap_residueField_algebraMap]
 
 end ResidueConstants

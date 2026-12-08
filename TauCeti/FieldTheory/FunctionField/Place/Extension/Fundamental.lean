@@ -151,6 +151,10 @@ theorem sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField
   have : IsDedekindDomain R := isDedekindDomain_integralClosure_adjoin hF htr
   have : IsFractionRing R F := isFractionRing_integralClosure_adjoin hF htr
   let S := integralClosure R F'
+  let _ : Algebra R S := Subalgebra.algebra S
+  let _ : Module R S := Algebra.toModule
+  let _ : SMul R S := Algebra.toSMul
+  have : IsScalarTower R S F' := .of_algebraMap_eq fun _ ↦ rfl
   have : IsDedekindDomain S := integralClosure.isDedekindDomain R F F'
   have : IsFractionRing S F' := integralClosure.isFractionRing_of_finite_extension F F'
   -- `S` is also the integral closure of `k[t]` in `F'`, hence finite over `k[t]` and over `R`.
