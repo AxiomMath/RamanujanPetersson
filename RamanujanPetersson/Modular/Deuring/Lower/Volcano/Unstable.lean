@@ -3,6 +3,7 @@ module
 public import RamanujanPetersson.Modular.Deuring.Lower.Volcano.Compare
 public import RamanujanPetersson.Modular.Deuring.Tate.LocalTate
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClosed
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # A Frobenius-stable line of `E[ℓ]` that is not stable under the endomorphism ring
@@ -51,7 +52,7 @@ theorem exists_unstable_line (hp5 : 5 ≤ p) (hn : 1 ≤ n) (x : GaloisField p n
   have hΩ : (((ℓ : ℤ)) : AlgebraicClosure (GaloisField p n)) ≠ 0 := by
     intro h
     have : CharP (GaloisField p n) p :=
-      (TauCeti.CompatE.expChar_prime_iff _ (Fact.out : p.Prime)).1 ‹_›
+      (expChar_prime_iff (R := GaloisField p n) (Fact.out : p.Prime)).1 ‹_›
     have : CharP (AlgebraicClosure (GaloisField p n)) p :=
       charP_of_injective_algebraMap (algebraMap (GaloisField p n) _).injective p
     have h' : ((ℓ : ℕ) : AlgebraicClosure (GaloisField p n)) = 0 := by exact_mod_cast h

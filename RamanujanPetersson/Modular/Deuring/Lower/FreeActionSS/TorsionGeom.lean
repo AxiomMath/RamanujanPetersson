@@ -3,6 +3,7 @@ module
 public import RamanujanPetersson.Modular.Deuring.Lower.FreeActionSS.Defs
 public import RamanujanPetersson.Modular.Deuring.Lower.FreeActionSS.EndQBasis
 public import RamanujanPetersson.Modular.Deuring.Tate.LocalTateSS
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # `E[N] ≅ O / N O` as `O`-modules
@@ -114,7 +115,7 @@ theorem exists_torsion_equiv (hp5 : 5 ≤ p) (x : F × F) [(shortW x.1 x.2).IsEl
     have : ExpChar (AlgebraicClosure F) p :=
       expChar_of_injective_algebraMap (algebraMap F (AlgebraicClosure F)).injective p
     have : CharP (AlgebraicClosure F) p :=
-      (TauCeti.CompatE.expChar_prime_iff (R := AlgebraicClosure F) Fact.out).1 ‹_›
+      (expChar_prime_iff (R := AlgebraicClosure F) Fact.out).1 ‹_›
     intro h0
     rw [CharP.cast_eq_zero_iff (AlgebraicClosure F) p] at h0
     exact (Fact.out : p.Prime).one_lt.ne' (hN.symm.eq_one_of_dvd h0)

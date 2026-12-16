@@ -3,6 +3,7 @@ module
 public import RamanujanPetersson.Gamma0.Modular.Deuring.Curve.FreeAction.DefsW
 public import RamanujanPetersson.Modular.Deuring.Lower.FreeAction.EndQBasis
 public import RamanujanPetersson.Modular.Deuring.Tate.LocalTate
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # `W[N] ≅ O / N O` as `O`-modules
@@ -127,7 +128,7 @@ theorem exists_torsion_equivW (W : WeierstrassCurve F) [W.IsElliptic]
     haveI : ExpChar (AlgebraicClosure F) p :=
       expChar_of_injective_algebraMap (algebraMap F (AlgebraicClosure F)).injective p
     haveI : CharP (AlgebraicClosure F) p :=
-      (TauCeti.CompatE.expChar_prime_iff (R := AlgebraicClosure F) Fact.out).1 ‹_›
+      (expChar_prime_iff (R := AlgebraicClosure F) Fact.out).1 ‹_›
     intro h0
     rw [CharP.cast_eq_zero_iff (AlgebraicClosure F) p] at h0
     exact (Fact.out : p.Prime).one_lt.ne' (hN.symm.eq_one_of_dvd h0)

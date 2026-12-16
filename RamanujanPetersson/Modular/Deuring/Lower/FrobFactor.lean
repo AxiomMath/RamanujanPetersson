@@ -3,6 +3,7 @@ module
 public import RamanujanPetersson.Modular.Deuring.SS.Factor
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Hom
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # Purely inseparable endomorphisms of degree `#F` factor through Frobenius
@@ -40,7 +41,7 @@ theorem exists_comp_frobenius_eq_of_purelyInseparable
   classical
   obtain ⟨hp, f, hq⟩ : p.Prime ∧ ∃ f : ℕ, Nat.card F = p ^ f := by
     rcases expChar_is_prime_or_one F p with hp | rfl
-    · have := (TauCeti.CompatE.expChar_prime_iff (R := F) hp).1 ‹ExpChar F p›
+    · have := (expChar_prime_iff (R := F) hp).1 ‹ExpChar F p›
       let _ := Fintype.ofFinite F
       obtain ⟨f, -, hq⟩ := FiniteField.card F p
       exact ⟨hp, f, by rw [Nat.card_eq_fintype_card]; exact hq⟩

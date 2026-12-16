@@ -2,6 +2,7 @@ module
 
 public import RamanujanPetersson.Gamma0.Modular.Deuring.Curve.Volcano.Compare
 public import RamanujanPetersson.Gamma0.Modular.Deuring.Curve.Volcano.UpGeom
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # A Frobenius-stable line that is not stable under the endomorphism ring
@@ -50,7 +51,8 @@ theorem exists_unstable_lineW (hn : 1 ≤ n) (W : WeierstrassCurve (GaloisField 
   let S : Set (GeomPt W) := {Q | (ℓ : ℤ) • Q = 0}
   have hΩ : (((ℓ : ℤ)) : AlgebraicClosure (GaloisField p n)) ≠ 0 := by
     intro h
-    haveI : CharP (GaloisField p n) p := (TauCeti.CompatE.expChar_prime_iff _ (Fact.out : p.Prime)).1 ‹_›
+    haveI : CharP (GaloisField p n) p :=
+      (expChar_prime_iff (R := GaloisField p n) (Fact.out : p.Prime)).1 ‹_›
     haveI : CharP (AlgebraicClosure (GaloisField p n)) p :=
       charP_of_injective_algebraMap (algebraMap (GaloisField p n) _).injective p
     have h' : ((ℓ : ℕ) : AlgebraicClosure (GaloisField p n)) = 0 := by exact_mod_cast h

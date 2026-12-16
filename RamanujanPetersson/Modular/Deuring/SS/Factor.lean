@@ -5,6 +5,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Charpoly
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Degree
 public import TauCeti.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # On a supersingular curve over `F_q`, `π̂ = ι ∘ π` with `ι` of degree one
@@ -38,7 +39,7 @@ theorem exists_dualFrobenius_eq_comp (hss : W.IsSupersingular p) :
     W.toAffine).1 hss
   obtain ⟨hp, f, hq⟩ : p.Prime ∧ ∃ f : ℕ, Nat.card F = p ^ f := by
     rcases expChar_is_prime_or_one F p with hp | rfl
-    · have := (TauCeti.CompatE.expChar_prime_iff (R := F) hp).1 ‹ExpChar F p›
+    · have := (expChar_prime_iff (R := F) hp).1 ‹ExpChar F p›
       let _ := Fintype.ofFinite F
       obtain ⟨f, -, hq⟩ := FiniteField.card F p
       exact ⟨hp, f, by rw [Nat.card_eq_fintype_card]; exact hq⟩

@@ -7,6 +7,7 @@ public import RamanujanPetersson.Modular.Deuring.Tate.PrimePower
 public import RamanujanPetersson.Modular.Deuring.Tate.CRT
 public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Supersingular
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # Local Tate: `E[N]` is a cyclic `End_F(E)`-module
@@ -32,7 +33,7 @@ theorem sq_lt_four_card_of_isOrdinary {F : Type*} [Field F] [Finite F] {p : ℕ}
     [ExpChar F p] (W : WeierstrassCurve F) [W.IsElliptic] (hW : W.IsOrdinary p) :
     W.frobeniusTrace ^ 2 < 4 * (Nat.card F : ℤ) := by
   have := Fintype.ofFinite F
-  have : CharP F p := (TauCeti.CompatE.expChar_prime_iff (R := F) Fact.out).1 ‹_›
+  have : CharP F p := (expChar_prime_iff (R := F) Fact.out).1 ‹_›
   have hle := W.frobeniusTrace_sq_le_four_mul_card
   refine lt_of_le_of_ne hle fun heq => ?_
   have hndvd := (WeierstrassCurve.isOrdinary_iff_not_dvd_frobeniusTrace (p := p) (W := W)).1 hW
