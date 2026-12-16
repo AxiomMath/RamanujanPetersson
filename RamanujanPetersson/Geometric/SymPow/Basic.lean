@@ -95,7 +95,7 @@ lemma expand {k : ℕ} {p : MvPolynomial (Fin 2) R} (hp : p.IsHomogeneous k) :
         intro h; apply hb; apply Fin.ext
         have := congrArg (fun f => f 0) h
         simpa [expo] using this
-      simp [this]
+      simp [this.symm]
     · simp
   · rw [hp.coeff_eq_zero (by simpa [Finsupp.degree_eq_sum, Fin.sum_univ_two] using hd)]
     symm; apply Finset.sum_eq_zero
@@ -105,7 +105,7 @@ lemma expand {k : ℕ} {p : MvPolynomial (Fin 2) R} (hp : p.IsHomogeneous k) :
       have h0 := congrArg (fun f => f 0) h
       have h1 := congrArg (fun f => f 1) h
       simp [expo] at h0 h1; have := b.2; omega
-    simp [this]
+    simp [this.symm]
 
 /-- `substAlg g ∘ substAlg h = substAlg (g * h)`. -/
 lemma substAlg_mul (g h : Matrix (Fin 2) (Fin 2) R) :
@@ -147,7 +147,7 @@ lemma symPowMatrix_one (k : ℕ) : symPowMatrix k (1 : Matrix (Fin 2) (Fin 2) R)
   have hj := Nat.lt_succ_iff.mp j.2
   by_cases h : i = j
   · subst h; simp
-  · have : expo k j ≠ expo k i := fun hh => h (Fin.ext (expo_injective hi hj hh.symm))
+  · have : expo k i ≠ expo k j := fun hh => h (Fin.ext (expo_injective hi hj hh))
     simp [this, h]
 
 end SymPow

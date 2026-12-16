@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.IsAlgClosed.Classification
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.RingTheory.Algebraic.Cardinality
+import Mathlib.RingTheory.Localization.Integral
 
 /-!
 # Extending complex embeddings to an algebraic closure of `ℚ_[p]`

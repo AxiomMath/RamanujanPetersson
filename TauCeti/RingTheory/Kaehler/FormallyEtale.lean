@@ -187,7 +187,7 @@ theorem etale_quotient_span_range {A W : Type*} [CommRing A] [CommRing W] [Algeb
   let J := idealOfVars ι A
   -- `R ⧸ (X) ≃ A` through the constant coefficient.
   let c : R →ₐ[A] A := { constantCoeff with commutes' := constantCoeff_C ι }
-  have hc : J = RingHom.ker c := (ker_constantCoeff A ι).symm
+  have hc : J = RingHom.ker (c : R →+* A) := (ker_constantCoeff A ι).symm
   have : Algebra.Etale A (R ⧸ J) := .of_equiv ((Ideal.quotientEquivAlgOfEq A hc).trans
     (Ideal.quotientKerAlgEquivOfRightInverse (f := c) (g := C) (constantCoeff_C ι))).symm
   -- `W ⧸ (X) W` is the base change of `W` along `R → R ⧸ (X)`. This is stated over an arbitrary

@@ -178,7 +178,7 @@ localization of `R` at `p`, so this is Mathlib's
 `IsLocalization.AtPrime.equivQuotMaximalIdeal`, restricted from `R` to `k`. -/
 def quotientAlgEquivResidueFieldOfPrime : (R ⧸ p.asIdeal) ≃ₐ[k] (ofPrime k F p).ResidueField :=
   haveI := p.isMaximal
-  AlgEquiv.ofRingEquiv (f := (IsLocalization.AtPrime.equivQuotMaximalIdeal p.asIdeal
+  AlgEquiv.ofCommutes (e := (IsLocalization.AtPrime.equivQuotMaximalIdeal p.asIdeal
     ((ofPrime k F p).integers)).toRingEquiv) (fun c => by
       have h1 : (algebraMap k (R ⧸ p.asIdeal)) c =
           Ideal.Quotient.mk p.asIdeal (algebraMap k R c) := rfl

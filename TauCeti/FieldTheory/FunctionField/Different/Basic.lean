@@ -297,8 +297,8 @@ theorem differentExponent_eq_zero_iff_formallyUnramified :
   have : IsScalarTower O B P'.integers := .of_algebraMap_eq fun _ ↦ rfl
   -- `𝒪_{P'}` is the localization of the local model at the centre of `P'`.
   let eB : HeightOneSpectrum.valuationSubringAtPrime F' q ≃ₐ[B] P'.integers :=
-    AlgEquiv.ofRingEquiv
-      (f := RingEquiv.subringCongr
+    AlgEquiv.ofCommutes
+      (e := RingEquiv.subringCongr
         (congrArg ValuationSubring.toSubring (P'.valuationSubringAtPrime_eq_integers hB)))
       fun _ ↦ rfl
   have : IsLocalization q.asIdeal.primeCompl P'.integers :=

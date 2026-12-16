@@ -12,6 +12,7 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Algebra.Module.Submodule.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!

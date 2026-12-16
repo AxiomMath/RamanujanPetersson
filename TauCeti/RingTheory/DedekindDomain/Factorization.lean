@@ -165,9 +165,10 @@ theorem hasFiniteMulSupport_asIdeal_pow_of_le_count {I : Ideal R} (hI : I ≠ 0)
     (e : HeightOneSpectrum R → ℕ)
     (he : ∀ v, e v ≤ (Associates.mk v.asIdeal).count (Associates.mk I).factors) :
     Function.HasFiniteMulSupport fun v : HeightOneSpectrum R => v.asIdeal ^ e v := by
-  refine (Ideal.hasFiniteMulSupport hI).subset fun v hv => ?_
+  refine (Ideal.hasFiniteMulSupport I).subset fun v hv => ?_
   simp only [Function.mem_mulSupport, ne_eq, IsDedekindDomain.HeightOneSpectrum.maxPowDividing,
-    Ideal.one_eq_top, Ideal.pow_eq_top_iff, v.isPrime.ne_top, false_or] at hv ⊢
+    Ideal.one_eq_top, Ideal.pow_eq_top_iff, v.isPrime.ne_top, false_or,
+    ← Ideal.count_associates_factors_eq_multiplicity] at hv ⊢
   exact fun hcount => hv (Nat.le_zero.1 (hcount ▸ he v))
 
 /-- **The multiplicity of `v` in a finite product `∏ᵥ 𝔭ᵥ ^ e v` is `e v`.** This reads the

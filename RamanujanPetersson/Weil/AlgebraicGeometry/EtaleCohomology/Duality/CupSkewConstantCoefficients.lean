@@ -163,8 +163,7 @@ section ConstantLevel
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.EtaleCohomology Stacks.Frobenius
 
-attribute [local instance] HasDerivedCategory.standard
-  Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
   Sheaf.monoidalCategory
 
 /-- The morphisms of presheaves of `Λ`-modules on the small étale site of `S` inverted by

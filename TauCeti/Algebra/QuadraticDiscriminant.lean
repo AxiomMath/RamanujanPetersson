@@ -10,6 +10,7 @@ Authors: The Tau Ceti contributors, Wentao Li
 module
 
 public import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Rat.Floor
 
 /-!

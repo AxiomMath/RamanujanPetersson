@@ -67,7 +67,7 @@ local instance smallEtaleHasSheafify :
 
 /-- Modules in the coefficient universe have `u`-small limits. -/
 local instance moduleCatHasLimitsOfSize : HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} R) :=
-  Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, 0, u + 1} R
+  ModuleCat.hasLimitsOfSize.{u, u, u + 1}
 
 /-- The constant sheaf `R_X` on the small étale site. -/
 abbrev constantModuleSheafSmallEtale :

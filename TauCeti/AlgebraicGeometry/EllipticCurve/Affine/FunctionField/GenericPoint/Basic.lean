@@ -332,7 +332,7 @@ theorem map_genericPoint_injective [W.IsElliptic] {Ω : Type*} [Field Ω] [Algeb
     simpa only [Point.xCoord_map, xCoord_genericPoint] using congrArg Point.xCoord h
   have hy : σ (genericY W) = τ (genericY W) := by
     simpa only [Point.yCoord_map, yCoord_genericPoint] using congrArg Point.yCoord h
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   exact FunctionField.ringHom_ext (fun a ↦ by simp) hx hy
 
 /-- **An embedding is determined by the rational point it displaces the generic point by.** If

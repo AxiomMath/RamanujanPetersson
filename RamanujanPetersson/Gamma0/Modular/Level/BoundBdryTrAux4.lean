@@ -50,7 +50,7 @@ theorem trace_IndT_bdtr (N : ℕ) [NeZero N] (w : ℕ) (g : FunN N →ₗ[ℂ] F
     rw [LinearEquiv.conj_apply_apply]
     simp only [restrictOp, dite_eq_left hg]
     apply Subtype.ext
-    simp only [LinearMap.restrict_coe_apply, he]
+    simp only [LinearMap.coe_restrict_apply, he]
     rw [(hK c c.2).2, LinearEquiv.symm_apply_apply]
     rfl
   rw [hres, LinearMap.trace_conj']

@@ -232,13 +232,13 @@ theorem AlgHom.range_comp_right_of_surjective {k A B R : Type*}
     [CommSemiring k] [Ring A] [Algebra k A] [Ring B] [Algebra k B]
     [Ring R] [Algebra k R] (φ : B →ₐ[k] A) (hφ : Function.Surjective φ) :
     Set.range (fun x : A →ₐ[k] R ↦ x.comp φ) =
-      {x | ∀ b ∈ RingHom.ker φ, x b = 0} := by
+      {x | ∀ b ∈ RingHom.ker φ.toRingHom, x b = 0} := by
   ext x
   constructor
   · rintro ⟨y, rfl⟩ b hb
-    simp only [AlgHom.comp_apply, RingHom.mem_ker.mp hb, map_zero]
+    rw [AlgHom.comp_apply, show φ b = 0 from RingHom.mem_ker.mp hb, map_zero]
   · intro hx
-    let g : {g : B →+* R // RingHom.ker φ ≤ RingHom.ker g} := ⟨x.toRingHom, hx⟩
+    let g : {g : B →+* R // RingHom.ker φ.toRingHom ≤ RingHom.ker g} := ⟨x.toRingHom, hx⟩
     let y := φ.toRingHom.liftOfSurjective hφ g
     have hy (b : B) : y (φ b) = x b :=
       RingHom.liftOfSurjective_comp_apply φ.toRingHom hφ g b

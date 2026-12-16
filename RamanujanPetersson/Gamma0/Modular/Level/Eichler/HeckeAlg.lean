@@ -64,7 +64,7 @@ theorem algActF_hk_an2 (N : ℕ) [NeZero N] (w : ℕ) (M : Mat2) (Ψ : PVec N �
   rw [this]
   unfold algActF
   rw [MonoidAlgebra.coeff_single]
-  rw [Finsupp.support_single_ne_zero _ one_ne_zero]
+  rw [Finsupp.support_single _ one_ne_zero]
   simp
 
 /-- A finite sum of basis elements acts termwise:

@@ -65,8 +65,7 @@ open Stacks.EtaleCohomology Stacks.Frobenius
 
 universe u
 
-attribute [local instance] HasDerivedCategory.standard
-  Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 namespace Weil
 

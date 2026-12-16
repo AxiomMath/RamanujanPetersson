@@ -114,7 +114,7 @@ images of the generic coordinates. -/
 theorem eq_functionFieldLift (h : (W⁄L).toAffine.Equation x y) (hx : Transcendental K x)
     (f : W.FunctionField →ₐ[K] L) (hfx : f W.genericX = x) (hfy : f W.genericY = y) :
     f = functionFieldLift h hx :=
-  AlgHom.coe_ringHom_injective <| FunctionField.ringHom_ext (fun a ↦ by simp)
+  AlgHom.toRingHom_injective <| FunctionField.ringHom_ext (fun a ↦ by simp)
     (by simp [hfx]) (by simp [hfy])
 
 /-- **The image of `functionFieldLift` is `K(x, y)`.** -/
@@ -188,18 +188,18 @@ noncomputable def functionFieldRatFuncEquivOfAdjoinEqTop
     W.FunctionField ≃ₐ[RatFunc K] L :=
   letI := ratFuncAlgebraOfTranscendental hx
   letI := isScalarTower_ratFuncAlgebraOfTranscendental hx
-  { W.functionFieldEquivOfAdjoinEqTop h hx hxy with
-    commutes' r := by
-      have hcomm := map_algebraMap_ratFuncAlgebraOfTranscendental
-        (W.functionFieldEquivOfAdjoinEqTop h hx hxy)
-        (W.functionFieldEquivOfAdjoinEqTop h hx hxy).injective
-        (transcendental_genericX W) r
-      rw [ratFuncAlgebraOfTranscendental_eq_liftAlgebra
-          (transcendental_genericX W)
-          (genericX_eq_algebraMap W).symm] at hcomm
-      refine hcomm.trans ?_
-      congr! 2
-      simp }
+  .ofCommutes (W.functionFieldEquivOfAdjoinEqTop h hx hxy).toRingEquiv fun r ↦ by
+    have hcomm := map_algebraMap_ratFuncAlgebraOfTranscendental
+      (W.functionFieldEquivOfAdjoinEqTop h hx hxy)
+      (W.functionFieldEquivOfAdjoinEqTop h hx hxy).injective
+      (transcendental_genericX W) r
+    rw [ratFuncAlgebraOfTranscendental_eq_liftAlgebra
+        (transcendental_genericX W)
+        (genericX_eq_algebraMap W).symm] at hcomm
+    refine hcomm.trans ?_
+    congr! 2
+    simp
+    rfl
 
 /-- Restricting the presentation isomorphism to `K` recovers the original `K`-algebra
 isomorphism. -/

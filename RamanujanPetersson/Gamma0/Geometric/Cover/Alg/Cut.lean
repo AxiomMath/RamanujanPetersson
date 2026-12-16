@@ -117,7 +117,7 @@ theorem exists_cutAlgebra {R : Type} [CommRing R] (φ : R[X]) (hφ : φ.Monic)
               right_inv := fun y => ?_ }⟩
     · have key : P.lift (ψ (algebraMap P.Ring T P.X)) (hHas ⟨_, hfwd ψ⟩) =
           ψ.comp (IsScalarTower.toAlgHom R P.Ring T) := P.hom_ext (by simp)
-      apply AlgHom.coe_ringHom_injective
+      apply AlgHom.toRingHom_injective
       apply IsLocalization.ringHom_ext (Submonoid.powers e)
       apply RingHom.ext
       intro a

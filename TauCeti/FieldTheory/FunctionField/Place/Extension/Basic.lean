@@ -17,6 +17,7 @@ public import TauCeti.FieldTheory.FunctionField.Place.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Filtration
 public import TauCeti.FieldTheory.FunctionField.Place.Map
 public import TauCeti.RingTheory.Valuation.Discrete.Normalize
+import Mathlib.Algebra.Module.Torsion.Field
 -- Proof-only: nontriviality survives restriction along an algebraic extension.
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import TauCeti.RingTheory.Valuation.NontrivialComap
@@ -732,7 +733,7 @@ theorem isSeparable_residueField_iff_of_degree_eq_one (P' : Place k' F') (h' : P
   refine (Algebra.IsSeparable.iff_of_equiv_equiv
     ((P'.restrict k F).residueFieldEquivOfDegreeEqOne h).toRingEquiv
     (P'.residueFieldEquivOfDegreeEqOne h').toRingEquiv (RingHom.ext fun c ↦ ?_)).symm
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
+  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
     AlgEquiv.coe_toRingEquiv, residueFieldEquivOfDegreeEqOne_apply,
     algebraMap_residueField_algebraMap]
 

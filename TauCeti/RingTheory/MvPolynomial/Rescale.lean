@@ -136,7 +136,7 @@ theorem rescaleEquiv_symm (u : σ → Rˣ) :
 /-- If `a i * b i = 1` for every `i`, then the contraction of an ideal along the rescaling by `a`
 is its extension along the rescaling by `b`. -/
 theorem comap_rescale {a b : σ → R} (h : ∀ i, a i * b i = 1) (I : Ideal (MvPolynomial σ R)) :
-    I.comap (rescale a) = I.map (rescale b) := by
+    I.comap (rescale a) = I.map (rescale b : MvPolynomial σ R →+* MvPolynomial σ R) := by
   have h' (i : σ) : b i * a i = 1 := by rw [mul_comm, h]
   exact le_antisymm (Ideal.comap_le_map_of_inverse _ _ _ (rescale_rescale_of_mul_eq_one h))
     (Ideal.map_le_comap_of_inverse _ _ _ (rescale_rescale_of_mul_eq_one h'))

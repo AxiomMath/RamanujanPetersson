@@ -61,7 +61,7 @@ theorem GoodAlg.hk {L : ℕ} {M : Mat2} (hM : GoodMat L M) : GoodAlg L (hk M) :=
   intro N hN
   have : N = M := by
     simpa [RamanujanPetersson.hk, MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single,
-      Finsupp.support_single_ne_zero] using hN
+      Finsupp.support_single] using hN
   rw [this]; exact hM
 
 /-- `1 = [I]` satisfies `GoodAlg L`. -/
@@ -109,7 +109,7 @@ theorem SupportedDet_heckeInfty (n : ℕ) : SupportedDet n (heckeInfty n) := by
   refine key _ _ (fun a ha => key _ _ (fun b _ N' hN' => ?_)) N hN
   have : N' = !![(a : ℤ), b; 0, (n / a : ℕ)] := by
     simpa [RamanujanPetersson.hk, MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single,
-      Finsupp.support_single_ne_zero] using hN'
+      Finsupp.support_single] using hN'
   rw [this, Matrix.det_fin_two]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons]

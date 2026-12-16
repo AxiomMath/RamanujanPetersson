@@ -44,9 +44,9 @@ theorem isAlgebraic_of_mem_aroots {R A : Type*} [CommRing R] [CommRing A] [IsDom
 ideal, since the image is a field. -/
 theorem AlgHom.ker_isMaximal_of_isAlgebraic {F A E : Type*} [Field F] [CommRing A] [Algebra F A]
     [Field E] [Algebra F E] [Algebra.IsAlgebraic F E] (ψ : A →ₐ[F] E) :
-    (RingHom.ker ψ).IsMaximal := by
+    (RingHom.ker (ψ : A →+* E)).IsMaximal := by
   let : Field ψ.range := (Subalgebra.isField_of_algebraic ψ.range).toField
-  have hker : RingHom.ker ψ.rangeRestrict = RingHom.ker ψ := by
+  have hker : RingHom.ker ψ.rangeRestrict.toRingHom = RingHom.ker (ψ : A →+* E) := by
     ext a
     simp [RingHom.mem_ker, Subtype.ext_iff]
   rw [← hker]

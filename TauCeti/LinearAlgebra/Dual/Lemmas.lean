@@ -11,6 +11,7 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Linear functionals and hyperplanes
@@ -202,7 +203,6 @@ theorem exists_dual_forall_apply_eq_ite {v : ι → V} (hv : LinearIndependent K
   rw [LinearMap.comp_apply, Submodule.subtype_apply] at this
   rw [this, LinearMap.comp_apply, hv.repr_eq_single j _ rfl,
     Finsupp.lapply_apply, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 /-- On a finite-dimensional space, a linearly independent family of functionals has a
 **biorthogonal family of vectors**: `f i (v j)` is `1` for `i = j` and `0` otherwise. -/

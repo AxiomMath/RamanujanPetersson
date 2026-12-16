@@ -40,7 +40,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
+attribute [local instance] HasDerivedCategory.standard ModuleCat.hasLimitsOfSize
 
 /-- An endomorphism `φ` of a finite dimensional vector space whose characteristic polynomial is
 `(T - 1) ^ r` has `Tr(φ ^ m) = r` for every `m`. -/

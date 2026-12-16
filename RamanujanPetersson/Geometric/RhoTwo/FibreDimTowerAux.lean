@@ -73,7 +73,7 @@ theorem card_ker_mul_aux {G Q : Type*} [AddCommGroup G] [AddCommGroup Q] (f : G 
 
 /-- The reduction `(ℤ/ℓ^(n+1))² → (ℤ/ℓ)²`. -/
 def rhoAux (ℓ n : ℕ) : (Fin 2 → ZMod (ℓ ^ (n + 1))) →+ (Fin 2 → ZMod ℓ) :=
-  Pi.addMonoidHom fun i =>
+  AddMonoidHom.pi fun i =>
     (ZMod.castHom (dvd_pow_self ℓ (Nat.succ_ne_zero n)) (ZMod ℓ)).toAddMonoidHom.comp
       (Pi.evalAddMonoidHom _ i)
 
@@ -137,7 +137,7 @@ theorem lift_surj_aux {G G' : Type*} [AddCommGroup G] [AddCommGroup G'] (ℓ k :
 
 /-- The reduction `ℤ² → (ℤ/N)²`. -/
 def redAux (N : ℕ) : (Fin 2 → ℤ) →+ (Fin 2 → ZMod N) :=
-  Pi.addMonoidHom fun i => (Int.castAddHom (ZMod N)).comp (Pi.evalAddMonoidHom _ i)
+  AddMonoidHom.pi fun i => (Int.castAddHom (ZMod N)).comp (Pi.evalAddMonoidHom _ i)
 
 /-- `redAux N v i = v i mod N`. -/
 theorem redAux_apply (N : ℕ) (v : Fin 2 → ℤ) (i : Fin 2) : redAux N v i = (v i : ZMod N) := rfl

@@ -181,7 +181,7 @@ theorem relativeDegree_eq_inertiaDeg_center :
     (P'.quotientAlgEquivResidueField hS).toRingEquiv ?_).symm
   refine Ideal.Quotient.ringHom_ext (RingHom.ext fun r ↦ ?_)
   simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingHom.coe_coe, AlgEquiv.coe_ringEquiv, Ideal.Quotient.algebraMap_mk_of_liesOver,
+    RingHom.coe_coe, AlgEquiv.coe_toRingEquiv, Ideal.Quotient.algebraMap_mk_of_liesOver,
     quotientAlgEquivResidueField_mk, residueHom_apply,
     IsLocalRing.ResidueField.algebraMap_residue]
   refine congrArg _ (Subtype.ext ?_)

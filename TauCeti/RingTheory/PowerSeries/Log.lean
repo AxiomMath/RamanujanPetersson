@@ -148,7 +148,6 @@ theorem coeff_trunc_log_comp_trunc_exp_sub_one {M N k : ℕ} (hM : k < M) (hN : 
   rw [hlhs]
   have hX : (Polynomial.X : Polynomial A).coeff k = coeff k (X : A⟦X⟧) := by
     rw [Polynomial.coeff_X, coeff_X]
-    grind
   rw [hX, ← subst_log_exp_sub_one, coeff_subst' HasSubst.exp_sub_one,
     finsum_eq_sum_of_support_subset (s := Finset.range M)]
   · rfl

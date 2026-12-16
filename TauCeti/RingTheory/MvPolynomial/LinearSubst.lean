@@ -153,7 +153,7 @@ theorem coeff_linearSubst_upperTriangular_monomial (a b d : R) (s : Fin 2 →₀
   rw [Finset.sum_eq_single (s 0)]
   · simp [hsplit]
   · intro x hx hne
-    simp [hexp _ (Nat.le_of_lt_succ (Finset.mem_range.mp hx)), hne]
+    simp [@eq_comm _ s, hexp _ (Nat.le_of_lt_succ (Finset.mem_range.mp hx)), hne]
   · simp
 
 /-- Evaluating `linearSubst M p` at `x` is evaluating `p` at `M *ᵥ x`. -/

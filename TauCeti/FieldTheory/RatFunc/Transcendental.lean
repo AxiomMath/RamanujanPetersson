@@ -315,7 +315,7 @@ theorem finiteDimensional_of_aeval_eq (hx : k⟮x⟯ = ⊤)
   obtain ⟨h0, hroot⟩ := map_sub_C_ne_zero_and_aeval_eq_zero hq
   have := IntermediateField.adjoin.finiteDimensional (IsAlgebraic.isIntegral ⟨_, h0, hroot⟩)
   rw [IntermediateField.adjoin_eq_top_of_adjoin_eq_top k (E := RatFunc k) hx] at this
-  exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  exact Module.Finite.equiv (IntermediateField.topEquiv (F := RatFunc k) (E := F)).toLinearEquiv
 
 /-- `k(x)` is separable over `k(t)` when `t = q(x)` and `q′ ≠ 0`: `x` is a simple root of
 `q(X) - t`, since `q′(x) ≠ 0` for the transcendental `x`. -/

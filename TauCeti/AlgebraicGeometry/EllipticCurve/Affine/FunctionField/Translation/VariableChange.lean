@@ -77,7 +77,7 @@ theorem translation_comp_fieldPullback_variableChangeIsogeny (C : VariableChange
       map_pointEquivVariableChange_symm, map_translation_genericPoint, map_translation_genericPoint,
       translatedGenericPoint_def, translatedGenericPoint_def, map_add, map_add,
       Point.map_baseChange, hgen, ← map_pointEquivVariableChange_symm]
-  refine AlgHom.coe_ringHom_injective
+  refine AlgHom.toRingHom_injective
     (IsFractionRing.ringHom_ext (A := (C • W₁).CoordinateRing) fun z ↦ ?_)
   simpa using DFunLike.congr_fun (CoordinatePullback.tautologicalPoint_injective htaut) z
 

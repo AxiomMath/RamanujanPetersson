@@ -196,8 +196,8 @@ theorem coeff_heckeInfty (n : ℕ) (hn : 1 ≤ n) (N : Mat2) :
       then 1 else 0 := by
   have key : (heckeInfty n).coeff N = ∑ a ∈ n.divisors, ∑ b ∈ Finset.range (n / a),
       (if !![(a : ℤ), b; 0, ((n / a : ℕ) : ℤ)] = N then (1 : ℚ) else 0) := by
-    simp only [heckeInfty, MonoidAlgebra.coeff_sum, Finsupp.coe_finsetSum, Finset.sum_apply, hk,
-      MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single, Finsupp.single_apply]
+    simp only [heckeInfty, MonoidAlgebra.coeff_sum, Finsupp.coe_finsetSum, Finset.sum_apply,
+      coeff_hk]
   rw [key]
   by_cases hc : (N 1 0 = 0 ∧ 0 < N 0 0 ∧ 0 < N 1 1 ∧ N 0 0 * N 1 1 = n ∧ 0 ≤ N 0 1 ∧
       N 0 1 < N 1 1)

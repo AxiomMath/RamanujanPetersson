@@ -100,7 +100,7 @@ theorem linA_single (a : Mat2 → ℂ) (M : Mat2) (c : ℚ) :
   rw [MonoidAlgebra.coeff_single]
   by_cases hc : c = 0
   · simp [hc]
-  · rw [Finsupp.support_single_ne_zero _ hc]; simp
+  · rw [Finsupp.support_single _ hc]; simp
 
 /-- `linA a (hk M) = a M`. -/
 theorem linA_hk (a : Mat2 → ℂ) (M : Mat2) : linA a (hk M) = a M := by

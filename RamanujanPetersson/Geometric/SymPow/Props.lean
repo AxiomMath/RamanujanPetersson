@@ -72,10 +72,10 @@ lemma symPowMatrix_lower_apply (g : Matrix (Fin 2) (Fin 2) R) (hg : g 0 1 = 0) (
   rw [substAlg_monoP_lower g hg hj]
   simp only [coeff_sum, coeff_C_mul, monoP_eq, coeff_monomial]
   have key : ∀ r ∈ Finset.range ((j : ℕ) + 1),
-      (expo k r = expo k i) ↔ r = i := by
+      (expo k i = expo k r) ↔ r = i := by
     intro r hr
     have hr' := Nat.lt_succ_iff.mp (Finset.mem_range.mp hr)
-    exact ⟨fun h => expo_injective (by omega) hi h, fun h => by rw [h]⟩
+    exact ⟨fun h => expo_injective (by omega) hi h.symm, fun h => by rw [h]⟩
   rw [Finset.sum_congr rfl (fun r hr => by rw [if_congr (key r hr) rfl rfl])]
   simp only [mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq']

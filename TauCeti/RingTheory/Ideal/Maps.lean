@@ -31,22 +31,24 @@ namespace Ideal
 @[simp]
 theorem radical_map_radical {R S F : Type*} [CommSemiring R] [CommSemiring S]
     [FunLike F R S] [RingHomClass F R S] (I : Ideal R) (f : F) :
-    (I.radical.map f).radical = (I.map f).radical :=
-  le_antisymm (radical_le_radical_iff.mpr (map_radical_le f))
+    (I.radical.map (f : R →+* S)).radical = (I.map (f : R →+* S)).radical :=
+  le_antisymm (radical_le_radical_iff.mpr (map_radical_le (f : R →+* S)))
     (radical_mono (map_mono le_radical))
 
 /-- Pullback along a ring equivalence commutes with powers of ideals. -/
 @[simp]
 theorem comap_pow_of_ringEquiv {R S : Type*} [CommSemiring R] [CommSemiring S]
-    (I : Ideal R) (e : S ≃+* R) (n : ℕ) : (I ^ n).comap e = I.comap e ^ n := by
+    (I : Ideal R) (e : S ≃+* R) (n : ℕ) :
+    (I ^ n).comap (e : S →+* R) = I.comap (e : S →+* R) ^ n := by
   rw [← Ideal.map_symm, ← Ideal.map_symm, Ideal.map_pow]
 
 /-- Extension along a bijective ring homomorphism preserves and reflects primality; compare
 `Ideal.isMaximal_map_iff_of_bijective`. -/
 theorem isPrime_map_iff_of_bijective {R S F : Type*} [Semiring R] [Semiring S] [FunLike F R S]
     [RingHomClass F R S] (f : F) (hf : Function.Bijective f) {I : Ideal R} :
-    (I.map f).IsPrime ↔ I.IsPrime :=
-  ⟨fun _ => comap_map_of_bijective f hf (I := I) ▸ comap_isPrime f (I.map f),
+    (I.map (f : R →+* S)).IsPrime ↔ I.IsPrime :=
+  ⟨fun _ => comap_map_of_bijective (f : R →+* S) hf (I := I) ▸
+      comap_isPrime (f := (f : R →+* S)) (K := I.map (f : R →+* S)),
     fun _ => map_isPrime_of_equiv (RingEquiv.ofBijective f hf)⟩
 
 /-- Extending an ideal of `R` to an `R`-algebra `A` and then along an `R`-algebra homomorphism
@@ -81,7 +83,7 @@ theorem map_eq_span_singleton_and_annihilator {A L L' : Type*} [CommSemiring A]
   rw [hmap, h𝔟, ← hspan]
   ext x
   simp only [Ideal.mem_comap, Submodule.mem_annihilator, smul_eq_mul,
-    AlgEquiv.coe_toRingEquiv]
+    RingHom.coe_coe, AlgEquiv.coe_toRingEquiv]
   constructor
   · intro hx y hy
     exact e.injective (by simpa only [map_mul, map_zero] using hx (e y) hy)

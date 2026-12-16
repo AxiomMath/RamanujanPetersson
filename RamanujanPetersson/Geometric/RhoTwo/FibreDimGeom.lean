@@ -95,6 +95,7 @@ theorem isCurve_geomFibreHom : IsCurve K (geomFibreHom C s K) := by
   rw [← geomFibreIso_hom_comp C s K]
   have h := isCurve_projectionOf (C.map (geomPsi s K))
   have hv := h.toIsVariety
+  haveI := hv.toIsIntegral
   have : Nonempty ↥(pullback ((projectionOf C).fiberToSpecResidueField s)
       (Spec.map (CommRingCat.ofHom (algebraMap ((Spec (CommRingCat.of R)).residueField s) K)))) :=
     ⟨(geomFibreIso C s K).inv.base (Classical.choice hv.toIsIntegral.1)⟩

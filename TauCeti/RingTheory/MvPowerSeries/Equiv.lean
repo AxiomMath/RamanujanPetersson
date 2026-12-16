@@ -136,15 +136,9 @@ noncomputable def sumAlgEquiv :
   map_add' f g := by
     ext a b
     simp [coeff_coeff_sumEquiv]
-  commutes' r := by
-    classical
+  map_smul' r f := by
     ext a b
-    have h : a.sumElim b = 0 ↔ a = 0 ∧ b = 0 := by
-      simp [Finsupp.ext_iff, Sum.forall]
-    simp only [Equiv.toFun_as_coe, algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
-    rw [coeff_coeff_sumEquiv]
-    simp only [coeff_C, h]
-    by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> simp [ha, hb, coeff_C]
+    simp [coeff_coeff_sumEquiv]
 
 /-- The coefficients of `sumAlgEquiv`: the coefficient of `yᵇ` in the coefficient of `xᵃ` of the
 image of `f` is the coefficient of `xᵃ yᵇ` in `f`. -/

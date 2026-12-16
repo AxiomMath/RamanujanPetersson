@@ -43,7 +43,7 @@ theorem hcFun_neg (x : HeckeAlg) (M : Mat2) : hcFun x (-M) = hcFun x M := by
 /-- The coefficient of `[M]` at `N` is `1` if `M = N` and `0` otherwise. -/
 theorem coeff_hk (M N : Mat2) : (hk M).coeff N = if M = N then 1 else 0 := by
   change (MonoidAlgebra.single M (1:ℚ)).coeff N = _
-  rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply, eq_comm]
 
 /-- `x ∈ pmSpan` if and only if `hcFun x M = 0` for every `M`. -/
 theorem mem_pmSpan_iff (x : HeckeAlg) : x ∈ pmSpan ↔ ∀ M, hcFun x M = 0 := by
