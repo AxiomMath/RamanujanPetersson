@@ -4,7 +4,7 @@ public import RamanujanPetersson.Modular.Deuring.Lower.Volcano.EndData
 public import RamanujanPetersson.Modular.Deuring.Lower.Volcano.OrderAlg
 public import RamanujanPetersson.Modular.Deuring.Lower.Volcano.Transport
 public import RamanujanPetersson.Modular.Deuring.Tate.Descent
-public import TauCeti.Compat.E_Basic
+import Mathlib.Algebra.CharP.Defs
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Hom
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
 
@@ -126,7 +126,7 @@ theorem exists_intertwiner_of_stable [Finite F] {p : ℕ} [Fact p.Prime] [ExpCha
     rw [hΨ, hΦ, ofIsogeny_comp_ofIsogeny_dual, hφ]
   have hΩ : ((ℓ : ℕ) : AlgebraicClosure F) ≠ 0 := by
     intro h
-    have : CharP F p := (TauCeti.CompatE.expChar_prime_iff F (Fact.out : p.Prime)).1 ‹_›
+    have : CharP F p := (expChar_prime_iff (R := F) (Fact.out : p.Prime)).1 ‹_›
     have : CharP (AlgebraicClosure F) p :=
       charP_of_injective_algebraMap (algebraMap F _).injective p
     rw [CharP.cast_eq_zero_iff (AlgebraicClosure F) p] at h

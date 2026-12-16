@@ -15,7 +15,7 @@ A technical report describing the proof and its history is at [TechnicalReport.p
 
 ## Dependencies
 
-This depends on [Mathlib](https://github.com/leanprover-community/mathlib4) and Axiom Math's repository [Stacks](https://github.com/AxiomMath/Stacks), and includes the library [TauCeti](https://github.com/TauCetiProject/TauCeti) (Apache 2.0, see [TauCeti/LICENSE](TauCeti/LICENSE)).
+This depends on [Mathlib](https://github.com/leanprover-community/mathlib4), Axiom Math's [Stacks](https://github.com/AxiomMath/Stacks), and [TauCeti](https://github.com/TauCetiProject/TauCeti). TauCeti is a Lake dependency, not a vendored library. A downstream workspace should resolve a single `TauCeti` package and use the Mathlib and Stacks pins in `lake-manifest.json`.
 
 ## Formal Challenge
 
