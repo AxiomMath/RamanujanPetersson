@@ -20,8 +20,8 @@ require Stacks from git
     "73a233be04f79449284b49d7d5d4d8542e21c0c8"
 
 require TauCeti from git
-  "https://github.com/TauCetiProject/TauCeti.git" @
-    "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+  "https://github.com/AxiomMath/tauceti-math-pin.git" @
+    "fad33a8c2ae778bdd73f2ed0a661fbf5d336a257"
 
 /- As in the Stacks dependency, source files carry no copyright header. -/
 @[default_target]
