@@ -17,6 +17,10 @@ A technical report describing the proof and its history is at [TechnicalReport.p
 
 This depends on [Mathlib](https://github.com/leanprover-community/mathlib4), Axiom Math's [Stacks](https://github.com/AxiomMath/Stacks), and [TauCeti](https://github.com/TauCetiProject/TauCeti). TauCeti is a Lake dependency, not a vendored library. A downstream workspace should resolve a single `TauCeti` package and use the Mathlib and Stacks pins in `lake-manifest.json`.
 
+For TauCeti's `HeckeRing.GL2.Newform`, import `RamanujanPetersson.Nebentypus.TauCetiBridge`
+and use `RamanujanPeterssonNebentypus.norm_qExpansion_coeff_le_of_coprime`. This adapter
+bounds the Fourier coefficient at primes coprime to the level, not the Satake roots by themselves.
+
 ## Formal Challenge
 
 A formal challenge file certifying that this repository does formalize the results claimed above is located at [Challenge/Basic.lean](Challenge/Basic.lean). This file only depends on Mathlib. It contains formal statements of [§Main Results](#main-results) with `sorry` as proof.

@@ -625,6 +625,7 @@ public import RamanujanPetersson.Nebentypus.ParityTraceWZero
 public import RamanujanPetersson.Nebentypus.ParityWeightBound
 public import RamanujanPetersson.Nebentypus.ProjectorSummand
 public import RamanujanPetersson.Nebentypus.Statement
+public import RamanujanPetersson.Nebentypus.TauCetiBridge
 public import RamanujanPetersson.Nebentypus.TraceProjector
 public import RamanujanPetersson.Nebentypus.Trivial
 public import RamanujanPetersson.RamanujanTau
