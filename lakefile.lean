@@ -21,7 +21,7 @@ require Stacks from git
 
 require TauCeti from git
   "https://github.com/AxiomMath/tauceti-math-pin.git" @
-    "b06846af69ed58684cfad5532989c9c7234ba944"
+    "39206ab1ef511a3dd4dd1219636bc61c9f88279a"
 
 /- As in the Stacks dependency, source files carry no copyright header. -/
 @[default_target]
