@@ -3,6 +3,8 @@ module
 public import RamanujanPetersson.Modular.Deuring.Exists.CM.Lattice
 public import RamanujanPetersson.Modular.Deuring.Exists.CM.JKron
 public import RamanujanPetersson.ModularForms.Kronecker.Integral
+import RamanujanPetersson.ModularForms.Kronecker.JFunction
+import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 
 /-!
 # `j(ℤ[π])` is an algebraic integer (Kronecker)
@@ -30,7 +32,9 @@ theorem isIntegral_j_cmLattice {t : ℤ} {q : ℕ} (ht : t ^ 2 < 4 * (q : ℤ)) 
   obtain ⟨c, N, hN, hN2, hNsq⟩ := exists_nonsquare_norm ht
   have : NeZero N := ⟨by omega⟩
   set τ : UpperHalfPlane := ⟨cmPi t q, cmPi_im_pos ht⟩
-  rw [cmLattice_eq_periodPair, UpperHalfPlane.weierstrassCurve_j_periodPair]
+  rw [cmLattice_eq_periodPair, UpperHalfPlane.weierstrassCurve_j_periodPair,
+    TauCeti.ModularForm.j_apply]
+  change IsIntegral ℤ (Kronecker.jFun τ)
   refine Kronecker.isIntegral_jFun_of_fixed hNsq !![t + c, -(q : ℤ); 1, c] ?_ ?_ τ ?_
   · rw [Matrix.det_fin_two_of]; push_cast [hN]; ring
   · intro k hk
